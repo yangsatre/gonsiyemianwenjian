@@ -52,7 +52,7 @@
   function renderLanding() {
     app.innerHTML = `
       <section class="landing shell">
-        <img class="hero-bg" src="${data.company.heroImage}" alt="">
+        <img class="hero-bg" src="${data.company.heroImage}" alt="" decoding="async" fetchpriority="high">
         <div class="landing-inner">
           <div class="showcase-frame business-frame">
             <section class="stack-stage business-stage" aria-label="业务入口图片滑动选择">
@@ -65,7 +65,7 @@
                 <div class="business-track">
                 ${Object.entries(routes).map(([key, route], index) => `
                   <a class="business-card ${index === 0 ? "active" : ""}" href="#${key}" data-business-card="${key}" data-index="${index}" draggable="false" data-ripple>
-                    <img src="${data.company.pageImages[key]}" alt="${route.title}" draggable="false">
+                    <img src="${data.company.pageImages[key]}" alt="${route.title}" draggable="false" decoding="async">
                     <span class="business-number">${String(index + 1).padStart(2, "0")}</span>
                     <span class="business-title">${route.title}</span>
                     <small>${route.text}</small>
@@ -209,7 +209,7 @@
   function pageHero(routeKey, subtitle) {
     return `
       <section class="page-hero" data-ripple>
-        <img class="hero-bg" src="${data.company.pageImages[routeKey]}" alt="">
+        <img class="hero-bg" src="${data.company.pageImages[routeKey]}" alt="" decoding="async" fetchpriority="high">
         <div>
           <p class="eyebrow">${data.company.shortName}</p>
           <h1>${routes[routeKey].title}</h1>
@@ -226,7 +226,7 @@
         <div class="carousel-track">
           ${galleryItems.map((item) => `
             <article class="slide">
-              <img src="${item.image}" alt="${item.title}">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async">
               <div class="slide-copy">
                 <h3>${item.title}</h3>
                 <p>${item.text}</p>
@@ -300,7 +300,7 @@
 
     return products.map((product) => `
       <article class="product-card">
-        <img src="${product.image}" alt="${product.name}">
+        <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
         <div class="product-card-content">
           <strong>${product.category}</strong>
           <h3>${product.name}</h3>
@@ -364,7 +364,7 @@
             <ul class="certificate-list">
               ${data.about.certificates.map((item) => `
                 <li>
-                  <img src="${item.image}" alt="${item.name}">
+                  <img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async">
                   <span>${item.name}</span>
                 </li>
               `).join("")}
